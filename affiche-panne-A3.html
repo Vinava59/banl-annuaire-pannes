@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Affiche A3 — En cas de panne</title>
+<style>
+  @page { size: A3 portrait; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 297mm; height: 420mm;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f8fafc; color: #1e293b;
+    display: flex; flex-direction: column;
+  }
+  .page { padding: 10mm 12mm; display: flex; flex-direction: column; height: 100%; }
+
+  /* ===== BANDEAU ===== */
+  .banner {
+    background: #ea580c; color: #fff; text-align: center;
+    padding: 7mm 4mm; border-radius: 4mm;
+  }
+  .banner h1 { margin: 0; font-size: 44pt; letter-spacing: 2px; line-height: 1.3; }
+  .banner h1 span { display: inline-block; margin-top: 2.5mm; }
+  .banner p { margin: 3.5mm 0 0; font-size: 16pt; font-weight: bold; }
+
+  /* ===== CONSIGNES ===== */
+  .rules {
+    display: flex; gap: 4mm; margin-top: 5mm;
+  }
+  .rule {
+    flex: 1; border: 1.2mm solid #1e293b; border-radius: 4mm;
+    padding: 4mm 5mm; background: #fff; text-align: center;
+  }
+  .rule .num {
+    display: inline-block; width: 12mm; height: 12mm; line-height: 12mm;
+    background: #1e293b; color: #fff; border-radius: 50%;
+    font-size: 22pt; font-weight: bold; margin-bottom: 2mm;
+  }
+  .rule h2 { margin: 0 0 1.5mm; font-size: 15pt; }
+  .rule p { margin: 0; font-size: 11.5pt; color: #334155; }
+
+  .mailband {
+    margin-top: 5mm; background: #1e293b; color: #fff;
+    border-radius: 4mm; padding: 5mm 6mm; text-align: center;
+  }
+  .mailband .t { font-size: 17pt; font-weight: bold; }
+  .mailband .addr { font-size: 24pt; font-weight: bold; color: #fdba74; margin-top: 1.5mm; letter-spacing: 1px; }
+  .mailband .sub { font-size: 11pt; color: #cbd5e1; margin-top: 1.5mm; }
+
+  /* ===== CONTACTS ===== */
+  h2.sec {
+    margin: 6mm 0 3mm; font-size: 20pt; text-align: center;
+    border-bottom: 1mm solid #ea580c; padding-bottom: 2mm;
+  }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; flex: 1;
+  }
+  .contact {
+    background: #fff; border: 0.8mm solid #cbd5e1; border-left: 2.5mm solid #ea580c;
+    border-radius: 2.5mm; padding: 3mm 4mm;
+    display: flex; align-items: center; justify-content: space-between; gap: 3mm;
+  }
+  .contact .who { min-width: 0; }
+  .contact .svc { font-size: 15pt; font-weight: bold; }
+  .contact .sub { font-size: 10pt; color: #ea580c; font-style: italic; }
+  .contact .ent { font-size: 10.5pt; color: #475569; }
+  .contact .nums { text-align: right; white-space: nowrap; }
+  .contact .tel { font-size: 14pt; font-weight: bold; color: #0f172a; display: block; line-height: 1.25; }
+  .contact .tel + .tel { color: #64748b; font-weight: normal; font-size: 11pt; }
+
+  /* ===== PIED ===== */
+  .footer {
+    margin-top: 5mm; background: #fff; border: 1.2mm solid #ea580c;
+    border-radius: 4mm; padding: 4mm 6mm; display: flex; align-items: center; gap: 6mm;
+  }
+  .footer .warn { font-size: 26pt; }
+  .footer p { margin: 0; font-size: 13pt; font-weight: bold; }
+
+  @media screen {
+    body { width: auto; height: auto; padding: 20px; background: #64748b; }
+    .page { width: 297mm; height: 420mm; margin: 0 auto; background: #f8fafc; box-shadow: 0 0 20px rgba(0,0,0,.4); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="banner">
+    <h1>RÉPERTOIRE EN CAS DE PANNE<br><span style="font-size:24pt">À LA BANL</span></h1>
+    <p>JE CONSTATE — JE RÉAGIS SI URGENT — JE SIGNALE PAR MAIL</p>
+  </div>
+
+  <div class="rules">
+    <div class="rule">
+      <span class="num">1</span>
+      <h2>Je constate</h2>
+      <p>Je décris le problème dans le cahier du bureau.</p>
+    </div>
+    <div class="rule">
+      <span class="num">2</span>
+      <h2>Très urgent ? Je réagis !</h2>
+      <p>Danger ou risque : j'appelle tout de suite le bon numéro (ci-dessous).</p>
+    </div>
+    <div class="rule">
+      <span class="num">3</span>
+      <h2>Je signale par mail</h2>
+      <p>À le vice-président, même si c'est déjà réglé : tout doit être connu.</p>
+    </div>
+  </div>
+
+  <div class="mailband">
+    <div class="t">📬 OBLIGATION : SIGNALER PAR MAIL</div>
+    <div class="addr">vice-president@banl.be</div>
+    <div class="sub">Vice-président — objet : « PANNE + lieu + votre nom » (l'application « Répertoire panne » prépare ce mail pour vous)</div>
+  </div>
+
+  <h2 class="sec">QUI CONTACTER ?</h2>
+
+  <div class="grid">
+    <div class="contact"><div class="who"><div class="svc">Alarme incendie</div><div class="sub">détecteurs, sirènes</div><div class="ent">BEMAC</div></div><div class="nums"><span class="tel">04 239 77 11</span><span class="tel">0497 44 11 04</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Alarme intrusion</div><div class="sub">caméras extérieures comprises</div><div class="ent">MGS</div></div><div class="nums"><span class="tel">0474 26 40 01</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Ascenseur</div><div class="sub">monte-charge</div><div class="ent">PREGALDIEN</div></div><div class="nums"><span class="tel">04 278 22 97</span><span class="tel">0495 51 51 14</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Bâtiment</div><div class="sub">murs, toiture, structure</div><div class="ent">MACORS</div></div><div class="nums"><span class="tel">0479 52 20 78</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Caméras extérieures</div><div class="sub">vidéosurveillance</div><div class="ent">MGS</div></div><div class="nums"><span class="tel">0474 26 40 01</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Chauffage</div><div class="sub">chaudière, radiateurs</div><div class="ent">LAURENT</div></div><div class="nums"><span class="tel">081 21 13 53</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Clôture + barrière</div><div class="sub">portail d'accès</div><div class="ent">LEBLANC</div></div><div class="nums"><span class="tel">071 72 64 74</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Éclairage secours</div><div class="sub">lampes de sécurité</div><div class="ent">DIMEX</div></div><div class="nums"><span class="tel">0498 57 31 58</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Enseigne lumineuse</div><div class="sub">néon de la façade</div><div class="ent">NEON ALEX</div></div><div class="nums"><span class="tel">081 21 28 28</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Extincteurs</div><div class="sub">contrôle annuel</div><div class="ent">DIMEX</div></div><div class="nums"><span class="tel">0498 57 31 58</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Frigos</div><div class="sub">chambres et armoires froides</div><div class="ent">REFRECO</div></div><div class="nums"><span class="tel">04 278 08 78</span><span class="tel">0470 97 08 76</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Imprimante</div><div class="sub">photocopieur du bureau</div><div class="ent">RICOH</div></div><div class="nums"><span class="tel">0498 93 35 62</span><span class="tel">0494 52 74 35</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Informatique</div><div class="sub">⚠ payant dès l'appel : valider avec le vice-président</div><div class="ent">XEFI</div></div><div class="nums"><span class="tel">081 85 63 00</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Manutention</div><div class="sub">gerbeurs, chariot élévateur</div><div class="ent">VDM&S</div></div><div class="nums"><span class="tel">0470 47 16 74</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Nettoyage</div><div class="sub">tous les locaux</div><div class="ent">AU + NET</div></div><div class="nums"><span class="tel">0476 79 03 03</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Nuisibles</div><div class="sub">rats et rongeurs</div><div class="ent">ERADICATION</div></div><div class="nums"><span class="tel">0475 56 37 66</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Panneaux solaires</div><div class="sub">photovoltaïques</div><div class="ent">INSAVER</div></div><div class="nums"><span class="tel">0474 94 65 46</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Plomberie</div><div class="sub">fuites + climatiseurs des locaux</div><div class="ent">LAURENT</div></div><div class="nums"><span class="tel">081 21 13 53</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Rayonnage</div><div class="sub">racks de stockage des palettes</div><div class="ent">MECALUX</div></div><div class="nums"><span class="tel">0471 09 81 15</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Volets</div><div class="sub">portes du hall</div><div class="ent">HORMANN</div></div><div class="nums"><span class="tel">012 39 92 20</span><span class="tel">012 39 92 57</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Filmeuse des palettes</div><div class="sub">film étirable</div><div class="ent">FROMM Packaging Systems SPRL</div></div><div class="nums"><span class="tel">069 84 00 84</span></div></div>
+    <div class="contact"><div class="who"><div class="svc">Robots tondeuses</div><div class="sub">entretien des abords extérieurs, tracteurs</div><div class="ent">Maison Gilles SA</div></div><div class="nums"><span class="tel">081 30 11 94</span></div></div>
+  </div>
+
+  <div class="mailband" style="background:#fff7ed;border:1.2mm solid #ea580c;color:#1e293b;text-align:left">
+    <div class="t" style="font-size:13pt;color:#9a3412">⚠ XEFI (informatique) : intervention payante dès l'appel — faire valider par le vice-président AVANT d'appeler.</div>
+    <div class="sub" style="color:#475569;font-size:11pt;margin-top:2mm">À compléter (contacts à trouver) : électricité générale · modem internet (Proximus)</div>
+  </div>
+  <div class="footer">
+    <div class="warn">⚠️</div>
+    <p>TOUT PROBLÈME EST NOTÉ AU CAHIER ET SIGNALÉ PAR MAIL AU VICE-PRÉSIDENT — MÊME SI C'EST DÉJÀ RÉGLÉ.</p>
+  </div>
+
+</div>
+</body>
+</html>
