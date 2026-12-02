@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Répertoire en cas de panne à la BANL</title>
+<style>
+  :root { --orange:#ea580c; --slate:#1e293b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:#f1f5f9; color:#1e293b; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 16px; }
+  header h1 { font-size:1.4rem; margin:.2rem 0 .1rem; display:flex; align-items:center; gap:.5rem; }
+  header p { margin:0 0 1rem; color:#64748b; font-size:.9rem; }
+  .dot { display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--orange); }
+  .tabs { display:flex; gap:8px; background:#fff; padding:6px; border-radius:12px; box-shadow:0 1px 2px rgba(0,0,0,.08); margin-bottom:16px; }
+  .tabs button { flex:1; border:0; background:transparent; padding:10px; border-radius:8px; font-weight:600; font-size:.9rem; color:#475569; cursor:pointer; }
+  .tabs button.active { background:var(--orange); color:#fff; }
+  .search { position:relative; margin-bottom:12px; }
+  .search input { width:100%; padding:14px 14px 14px 42px; font-size:1rem; border:1px solid #cbd5e1; border-radius:12px; box-shadow:0 1px 2px rgba(0,0,0,.05); }
+  .search .ico { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:#94a3b8; font-size:1rem; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .chips button { background:#fff; border:1px solid #cbd5e1; border-radius:999px; padding:5px 12px; font-size:.75rem; font-weight:500; color:#475569; cursor:pointer; }
+  .chips button:hover { border-color:var(--orange); color:var(--orange); }
+  .card { background:#fff; border-radius:12px; padding:14px; box-shadow:0 1px 2px rgba(0,0,0,.08); margin-bottom:10px; }
+  .card .row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+  .card .service { font-weight:600; }
+  .card .entreprise { color:#64748b; font-size:.85rem; }
+  .card .sub { color:#ea580c; font-size:.78rem; font-style:italic; }
+  .call { display:inline-flex; align-items:center; gap:6px; background:#1e293b; color:#fff; text-decoration:none; border-radius:8px; padding:9px 12px; font-size:.85rem; font-weight:600; margin:2px; }
+  .call:hover { background:var(--orange); }
+  .warn { margin-top:10px; background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:8px 10px; font-size:.85rem; }
+  .warn a { color:#b45309; font-weight:600; }
+  .empty { background:#fff; border-radius:12px; padding:24px; text-align:center; color:#64748b; }
+  .note { background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; border-radius:12px; padding:12px; font-size:.85rem; margin-bottom:16px; }
+  form .field { margin-bottom:10px; font-size:.85rem; color:#475569; }
+  form input, form select, form textarea { display:block; width:100%; margin-top:4px; padding:9px; border:1px solid #cbd5e1; border-radius:8px; font-size:.95rem; font-family:inherit; }
+  .btn-primary { background:var(--orange); color:#fff; border:0; border-radius:8px; padding:11px 16px; font-weight:600; font-size:.95rem; cursor:pointer; }
+  .btn-small { border:0; border-radius:8px; padding:8px 10px; font-size:.75rem; font-weight:600; color:#fff; cursor:pointer; margin:2px; }
+  .b-blue { background:#2563eb; } .b-blue:hover { background:#1d4ed8; }
+  .b-green { background:#16a34a; } .b-green:hover { background:#15803d; }
+  .b-gray { background:#fff; color:#64748b; border:1px solid #cbd5e1; }
+  .badge { border-radius:999px; padding:2px 9px; font-size:.7rem; font-weight:700; margin-left:6px; }
+  .st-signale { background:#fef3c7; color:#92400e; }
+  .st-appele { background:#dbeafe; color:#1e40af; }
+  .st-resolu { background:#dcfce7; color:#166534; }
+  h2 { font-size:1rem; margin:1.2rem 0 .5rem; }
+  footer { margin-top:24px; text-align:center; color:#94a3b8; font-size:.75rem; }
+  .desc { font-size:.85rem; color:#475569; margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span class="dot"></span>Répertoire en cas de panne à la BANL</h1>
+    <p>Trouver le bon contact, signaler une fois, appeler une seule personne.</p>
+  </header>
+
+  <div style="text-align:center;margin-bottom:12px"><a href="affiche-panne-A3.html" target="_blank" style="display:inline-block;background:#1e293b;color:#fff;text-decoration:none;border-radius:8px;padding:10px 18px;font-weight:600;font-size:.9rem">🖨️ Imprimer l'affiche A3</a></div>
+    <div class="tabs">
+    <button id="tabAnnuaire" class="active" onclick="showTab('annuaire')">Annuaire</button>
+    <button id="tabSignalements" onclick="showTab('signalements')">Signalements <span id="openCount"></span></button>
+  </div>
+
+  <div id="viewAnnuaire">
+    <div class="search">
+      <span class="ico">🔍</span>
+      <input id="q" type="search" placeholder="Rechercher un service ou une entreprise…" oninput="render()">
+    </div>
+    <div class="note" id="appNote"><b>⚠ XEFI (informatique)</b> : intervention payante dès l'appel — faire valider par le vice-président AVANT d'appeler.<br><b>À compléter</b> (contacts à trouver) : électricité générale · modem internet (Proximus).</div>
+    <div class="chips" id="chips"></div>
+    <div id="list"></div>
+  </div>
+
+  <div id="viewSignalements" style="display:none">
+    <div class="note">
+      <b>Règle simple</b> : on signale d'abord <b>par mail</b> (le fichier prépare automatiquement le
+      mail au vice-président), on attend 24 h si ce n'est pas urgent, et
+      <b>une seule personne appelle</b> : celle qui répond à tous « Je m'en occupe ».
+      Pas de double appel pour le même problème.
+      <div style="margin-top:8px">
+        <button type="button" class="btn-small b-gray" onclick="printJournal()">🖨️ Imprimer le journal des interventions</button>
+      </div>
+    </div>
+    <form class="card" onsubmit="addSignalement(event)">
+      <div style="font-weight:600; margin-bottom:10px;">Signaler un nouveau problème</div>
+      <div class="field">Service concerné
+        <select id="fService"></select>
+      </div>
+      <div class="field">Votre nom
+        <input id="fPar" placeholder="Ex. Vincent" required>
+      </div>
+      <div class="field">Destinataire (adresse mail « Urgences local » — mémorisée)
+        <input id="fDest" type="email" placeholder="ex. president@association.be" value="vice-president@banl.be" onchange="saveDest()">
+      </div>
+      <div class="field">Lieu / précision (optionnel)
+        <input id="fLieu" placeholder="Ex. réserve, cuisine, étage…">
+      </div>
+      <div class="field">Description du problème
+        <textarea id="fDesc" rows="2" placeholder="Ex. frigo de la cuisine qui ne refroidit plus"></textarea>
+      </div>
+      <button class="btn-primary" type="submit">Signaler</button>
+    </form>
+    <div id="openList"></div>
+    <div id="closedList"></div>
+  </div>
+
+  <footer>22 contacts · BANL</footer>
+</div>
+
+<script>
+var CONTACTS = [
+  { service: "Alarme incendie", sub: "détecteurs, sirènes", entreprise: "BEMAC", tel1: "04 239 77 11", tel2: "0497 44 11 04" },
+  { service: "Alarme intrusion", sub: "caméras extérieures comprises", entreprise: "MGS", tel1: "0474 26 40 01" },
+  { service: "Ascenseur", sub: "monte-charge", entreprise: "PREGALDIEN", tel1: "04 278 22 97", tel2: "0495 51 51 14" },
+  { service: "Bâtiment", sub: "murs, toiture, structure", entreprise: "MACORS", tel1: "0479 52 20 78" },
+  { service: "Caméras extérieures", sub: "vidéosurveillance", entreprise: "MGS", tel1: "0474 26 40 01" },
+  { service: "Chauffage", sub: "chaudière, radiateurs", entreprise: "LAURENT", tel1: "081 21 13 53" },
+  { service: "Clôture + barrière", sub: "portail d'accès", entreprise: "LEBLANC", tel1: "071 72 64 74" },
+  { service: "Éclairage secours", sub: "lampes de sécurité", entreprise: "DIMEX", tel1: "0498 57 31 58" },
+  { service: "Enseigne lumineuse", sub: "néon de la façade", entreprise: "NEON ALEX", tel1: "081 21 28 28" },
+  { service: "Extincteurs", sub: "contrôle annuel", entreprise: "DIMEX", tel1: "0498 57 31 58" },
+  { service: "Frigos", sub: "chambres et armoires froides", entreprise: "REFRECO", tel1: "04 278 08 78", tel2: "0470 97 08 76" },
+  { service: "Imprimante", sub: "photocopieur du bureau", entreprise: "RICOH", tel1: "0498 93 35 62", tel2: "0494 52 74 35" },
+  { service: "Informatique", sub: "payant dès l'appel : valider avec le vice-président", entreprise: "XEFI", tel1: "081 85 63 00" },
+  { service: "Manutention", sub: "gerbeurs, chariot élévateur", entreprise: "VDM&S", tel1: "0470 47 16 74" },
+  { service: "Nettoyage", sub: "tous les locaux", entreprise: "AU + NET", tel1: "0476 79 03 03" },
+  { service: "Nuisibles", sub: "rats et rongeurs", entreprise: "ERADICATION", tel1: "0475 56 37 66" },
+  { service: "Panneaux solaires", sub: "photovoltaïques", entreprise: "INSAVER", tel1: "0474 94 65 46" },
+  { service: "Plomberie", sub: "fuites + climatiseurs des locaux", entreprise: "LAURENT", tel1: "081 21 13 53" },
+  { service: "Rayonnage", sub: "racks de stockage des palettes", entreprise: "MECALUX", tel1: "0471 09 81 15" },
+  { service: "Volets", sub: "portes du hall", entreprise: "HORMANN", tel1: "012 39 92 20", tel2: "012 39 92 57" },
+  { service: "Filmeuse des palettes", sub: "film étirable", entreprise: "FROMM Packaging Systems SPRL", tel1: "069 84 00 84" },
+  { service: "Robots tondeuses", sub: "entretien des abords extérieurs, tracteurs", entreprise: "Maison Gilles SA", tel1: "081 30 11 94" },
+];
+
+var STATUS = {
+  signale: { label: "Signalé", cls: "st-signale" },
+  appele: { label: "Entrepreneur prévenu", cls: "st-appele" },
+  resolu: { label: "Résolu", cls: "st-resolu" }
+};
+
+function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+function href(tel) { return "tel:+32" + tel.replace(/[^0-9]/g, "").replace(/^0/, ""); }
+function esc(s) { var d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
+function now() { return new Date().toLocaleString("fr-BE", { dateStyle: "short", timeStyle: "short" }); }
+
+var STORE = "annuaire-pannes-signalements";
+function loadItems() {
+  try { return JSON.parse(localStorage.getItem(STORE) || "[]"); }
+  catch (e) { return []; }
+}
+function saveItems(items) {
+  try { localStorage.setItem(STORE, JSON.stringify(items)); } catch (e) {}
+}
+
+function showTab(tab) {
+  document.getElementById("viewAnnuaire").style.display = tab === "annuaire" ? "" : "none";
+  document.getElementById("viewSignalements").style.display = tab === "signalements" ? "" : "none";
+  document.getElementById("tabAnnuaire").classList.toggle("active", tab === "annuaire");
+  document.getElementById("tabSignalements").classList.toggle("active", tab === "signalements");
+}
+
+function render() {
+  var q = norm(document.getElementById("q").value.trim());
+  var items = loadItems();
+  var openByService = {};
+  items.forEach(function (s) { if (s.status !== "resolu") openByService[s.service] = s; });
+
+  var results = !q ? CONTACTS : CONTACTS.filter(function (c) {
+    return norm(c.service + " " + c.sub + " " + c.entreprise).indexOf(q) !== -1;
+  });
+
+  var html = "";
+  if (results.length === 0) {
+    html = '<div class="empty">Aucun contact pour cette recherche. Essayez un autre mot.</div>';
+  } else {
+    results.forEach(function (c) {
+      var open = openByService[c.service];
+      html += '<div class="card"><div class="row"><div>' +
+        '<div class="service">' + esc(c.service) + '</div>' +
+        '<div class="sub">' + esc(c.sub) + '</div>' +
+        '<div class="entreprise">' + esc(c.entreprise) + '</div></div><div>' +
+        '<a class="call" href="' + href(c.tel1) + '">📞 ' + esc(c.tel1) + '</a>' +
+        (c.tel2 ? '<a class="call" href="' + href(c.tel2) + '">📞 ' + esc(c.tel2) + '</a>' : "") +
+        "</div></div>";
+      if (open) {
+        html += '<div class="warn">⚠️ Déjà signalé par <b>' + esc(open.par) + "</b> le " + esc(open.date) +
+          '. Avant d\'appeler, vérifiez l\'onglet « Signalements ».</div>';
+      }
+      html += "</div>";
+    });
+  }
+  document.getElementById("list").innerHTML = html;
+
+  var count = items.filter(function (s) { return s.status !== "resolu"; }).length;
+  document.getElementById("openCount").textContent = count ? "(" + count + ")" : "";
+}
+
+function renderSignalements() {
+  var items = loadItems();
+  var open = items.filter(function (s) { return s.status !== "resolu"; });
+  var closed = items.filter(function (s) { return s.status === "resolu"; });
+
+  function row(s) {
+    var c = CONTACTS.find(function (x) { return x.service === s.service; }) || {};
+    return '<div class="card"><div class="row"><div>' +
+      '<span class="service">' + esc(s.service) + "</span>" +
+      '<span class="badge ' + STATUS[s.status].cls + '">' + STATUS[s.status].label + "</span></div><div>" +
+      (s.status !== "resolu" && c.tel1 ? '<a class="call" href="' + href(c.tel1) + '">📞 ' + esc(c.tel1) + "</a>" : "") +
+      (s.status === "signale" ? '<button class="btn-small b-blue" onclick="setStatus(' + s.id + ',\'appele\')">J\'ai appelé</button>' : "") +
+      (s.status !== "resolu" ? '<button class="btn-small b-green" onclick="setStatus(' + s.id + ',\'resolu\')">Résolu</button>' : "") +
+      '<button class="btn-small b-gray" onclick="removeItem(' + s.id + ')">Supprimer</button>' +
+      "</div></div>" +
+      '<div class="desc">' +
+      (s.lieu ? "Lieu : <b>" + esc(s.lieu) + "</b> · " : "") +
+      (s.description ? esc(s.description) + " · " : "") +
+      "Signalé par <b>" + esc(s.par) + "</b> le " + esc(s.date) +
+      (s.appelePar ? "<br>📞 Entrepreneur prévenu par <b>" + esc(s.appelePar) + "</b> le " + esc(s.appeleDate) : "") +
+      (s.resoluDate ? "<br>✅ Résolu le " + esc(s.resoluDate) : "") +
+      "</div></div>";
+  }
+
+  document.getElementById("openList").innerHTML =
+    "<h2>Problèmes en cours (" + open.length + ")</h2>" +
+    (open.length ? open.map(row).join("") : '<div class="empty" style="background:#f0fdf4;border:1px solid #bbf7d0;color:#166534">Aucun problème en cours 🎉</div>');
+  document.getElementById("closedList").innerHTML = closed.length
+    ? "<h2>Historique — résolus (" + closed.length + ")</h2>" + closed.map(row).join("")
+    : "";
+  render();
+}
+
+function saveDest() {
+  try { localStorage.setItem("annuaire-pannes-dest", document.getElementById("fDest").value.trim()); } catch (e) {}
+}
+function loadDest() {
+  try { return localStorage.getItem("annuaire-pannes-dest") || "vice-president@banl.be"; } catch (e) { return "vice-president@banl.be"; }
+}
+
+function addSignalement(e) {
+  e.preventDefault();
+  var service = document.getElementById("fService").value;
+  var par = document.getElementById("fPar").value.trim();
+  var lieu = document.getElementById("fLieu").value.trim();
+  var desc = document.getElementById("fDesc").value.trim();
+  var dest = document.getElementById("fDest").value.trim();
+  var items = loadItems();
+  items.unshift({
+    id: Date.now(),
+    status: "signale",
+    date: now(),
+    service: service, par: par, lieu: lieu, description: desc
+  });
+  saveItems(items);
+
+  if (dest) {
+    var subject = "[PANNE] " + service + " — " + (lieu || "local") + " — par " + par;
+    var body = "Problème : " + service + (lieu ? "\nLieu : " + lieu : "") +
+      "\n\nDescription : " + (desc || "(à préciser)") +
+      "\n\nSignalé par : " + par + " le " + now() +
+      "\n\n— Envoyé depuis l'annuaire « Répertoire panne »" +
+      "\n\nRappel : une seule personne appelle l'entrepreneur. Si vous vous en occupez, répondez à tous « Je m'en occupe ».";
+    window.location.href = "mailto:" + encodeURIComponent(dest) +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+  } else {
+    alert("Ajoutez d'abord l'adresse mail du destinataire (ex. la liste « Urgences local » ou le mail du Président). Elle sera mémorisée.");
+  }
+  document.getElementById("fPar").value = "";
+  document.getElementById("fLieu").value = "";
+  document.getElementById("fDesc").value = "";
+  renderSignalements();
+}
+
+function setStatus(id, status) {
+  var items = loadItems();
+  items.forEach(function (s) {
+    if (s.id === id) {
+      if (status === "appele") {
+        var par = prompt("Votre nom (celui qui appelle l'entrepreneur) :", s.par || "");
+        if (!par) return;
+        s.status = "appele";
+        s.appelePar = par.trim();
+        s.appeleDate = now();
+      } else if (status === "resolu") {
+        s.status = "resolu";
+        s.resoluDate = now();
+      }
+    }
+  });
+  saveItems(items);
+  renderSignalements();
+}
+
+function journalText(items) {
+  var lines = ["JOURNAL DES DEMANDES D'INTERVENTION — Répertoire panne", ""];
+  items.slice().reverse().forEach(function (s) {
+    lines.push("• " + s.service + (s.lieu ? " (" + s.lieu + ")" : "") +
+      " — " + STATUS[s.status].label.toUpperCase());
+    lines.push("  Signalé par " + s.par + " le " + s.date);
+    if (s.appelePar) lines.push("  Entrepreneur prévenu par " + s.appelePar + " le " + s.appeleDate);
+    if (s.resoluDate) lines.push("  Résolu le " + s.resoluDate);
+    if (s.description) lines.push("  Description : " + s.description);
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+
+function printJournal() {
+  var t = journalText(loadItems());
+  var w = window.open("", "_blank");
+  if (!w) { alert("Autorisez la fenêtre d'impression dans votre navigateur."); return; }
+  w.document.write("<html><head><title>Journal des interventions</title></head><body><pre style='font-family:inherit;font-size:14px'>" +
+    t.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</pre></body></html>");
+  w.document.close();
+  w.print();
+}
+function removeItem(id) {
+  saveItems(loadItems().filter(function (s) { return s.id !== id; }));
+  renderSignalements();
+}
+
+// init
+(function () {
+  var sel = document.getElementById("fService");
+  CONTACTS.forEach(function (c) {
+    var o = document.createElement("option");
+    o.value = c.service; o.textContent = c.service;
+    sel.appendChild(o);
+  });
+  var chips = ["Alarme", "Frigos", "Chauffage", "Informatique", "Ascenseur"];
+  var chipBox = document.getElementById("chips");
+  chips.forEach(function (tag) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = tag;
+    b.onclick = function () { document.getElementById("q").value = tag; render(); };
+    chipBox.appendChild(b);
+  });
+  document.getElementById("fDest").value = loadDest();
+  render();
+})();
+</script>
+</body>
+</html>
